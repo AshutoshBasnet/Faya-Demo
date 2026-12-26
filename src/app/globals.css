@@ -67,3 +67,23 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes fayaLogoScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.faya-logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fayaLogoScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.faya-logo-marquee:hover .faya-logo-marquee-track {
+  animation-play-state: paused;
+}

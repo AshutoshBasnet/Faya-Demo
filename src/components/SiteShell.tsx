@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useFayaStore } from "@/context/FayaStoreContext";
 import { BrandLogo } from "./BrandLogo";
+import { SponsorMarquee } from "./SponsorMarquee";
 import { ToastContainer } from "./ToastContainer";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -103,8 +104,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               onMouseEnter={() => setOpenDropdown("about")}
             >
               <Link
-                href="/#who-we-are"
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium text-[#062818] hover:text-[#01923F] hover:bg-[#f3fbf6] transition-colors"
+                href="/about"
+                className={`inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                  isActive("/about")
+                    ? "text-[#01923F] bg-[#eaf7ef]"
+                    : "text-[#062818] hover:text-[#01923F] hover:bg-[#f3fbf6]"
+                }`}
               >
                 About Us
                 <ChevronDown className="w-3.5 h-3.5 opacity-70" />
@@ -113,6 +118,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <div className="absolute left-0 top-full pt-1 w-52 z-50">
                   <div className="bg-white rounded-lg border border-[#dce6df] shadow-lg py-1.5">
                     {[
+                      { href: "/about", label: "About FAYA Nepal" },
                       { href: "/#who-we-are", label: "Who We Are" },
                       { href: "/#vision-mission", label: "Vision & Mission" },
                       { href: "/#thematic-areas", label: "Thematic Areas" },
@@ -294,7 +300,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           >
             {[
               { href: "/", label: "Home" },
-              { href: "/#who-we-are", label: "About Us" },
+              { href: "/about", label: "About Us" },
               { href: "/programs", label: "Programs & All Projects" },
               { href: "/programs?status=ACTIVE", label: "Ongoing Projects" },
               { href: "/programs?status=COMPLETED", label: "Completed Projects" },
@@ -317,6 +323,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="flex-1 w-full">{children}</main>
+
+      {/* Rotating Donors/Partners logo bar right above footer (matches fayanepal.org) */}
+      {!isAdmin && <SponsorMarquee />}
 
       {/* Charcoal Footer matching FAYA Nepal reference (no BG infotechs credit) */}
       {!isAdmin && (
