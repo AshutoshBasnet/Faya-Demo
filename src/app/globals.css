@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Khand", "Roboto", ui-sans-serif, sans-serif;
+  --color-cdc-blue: #01923F;
+  --color-cdc-blue-dark: #017031;
+  --color-cdc-navy: #062818;
+  --color-cdc-tint: #eaf7ef;
+  --color-cdc-border: #d4e8db;
+  --color-faya-green: #01923F;
+  --color-faya-red: #DA251C;
+}
+
+:root {
+  --primary: #01923F;
+  --primary-hover: #017031;
+  --accent-red: #DA251C;
+  --dark: #062818;
+  --light-bg: #eaf7ef;
+  --muted: #5f6b7a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1e293b;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Khand", "Roboto", ui-sans-serif, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eff7f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b6d9c3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #01923F;
+}
+
+:focus-visible {
+  outline: 2px solid #01923F;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
